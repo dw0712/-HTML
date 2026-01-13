@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>儿童识字小报生成器</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🎨 儿童识字小报生成器</h1>
+            <p class="subtitle">输入主题和标题，自动生成带拼音标注的识字小报</p>
+        </header>
+
+        <main class="main">
+            <div class="form-section">
+                <div class="form-group">
+                    <label for="scenario">主题/场景</label>
+                    <select id="scenario" class="form-control">
+                        <option value="">选择场景...</option>
+                        <option value="超市">超市</option>
+                        <option value="市场">市场</option>
+                        <option value="医院">医院</option>
+                        <option value="公园">公园</option>
+                        <option value="学校">学校</option>
+                        <option value="动物园">动物园</option>
+                        <option value="消防站">消防站</option>
+                        <option value="警察局">警察局</option>
+                        <option value="图书馆">图书馆</option>
+                        <option value="火车站">火车站</option>
+                        <option value="飞机场">飞机场</option>
+                        <option value="游泳池">游泳池</option>
+                        <option value="公交车站">公交车站</option>
+                        <option value="邮局">邮局</option>
+                        <option value="面包店">面包店</option>
+                    </select>
+                    <input type="text" id="scenarioCustom" class="form-control custom-input" placeholder="或输入自定义场景...">
+                </div>
+
+                <div class="form-group">
+                    <label for="title">标题</label>
+                    <input type="text" id="title" class="form-control" placeholder="例如：走进超市、快乐医院、美丽公园">
+                </div>
+
+                <div class="button-group">
+                    <button id="previewBtn" class="btn btn-secondary">
+                        <span class="btn-icon">👁</span> 预览提示词
+                    </button>
+                    <button id="generateBtn" class="btn btn-primary">
+                        <span class="btn-icon">✨</span> 生成小报
+                    </button>
+                </div>
+            </div>
+
+            <!-- Preview Section -->
+            <div id="previewSection" class="preview-section hidden">
+                <div class="section-header">
+                    <h2>📋 提示词预览</h2>
+                    <button id="closePreview" class="close-btn">&times;</button>
+                </div>
+                <div class="vocabulary-preview">
+                    <h3>词汇清单</h3>
+                    <div id="vocabularyContent"></div>
+                </div>
+                <div class="prompt-preview">
+                    <h3>完整 Prompt</h3>
+                    <pre id="promptContent"></pre>
+                </div>
+            </div>
+
+            <!-- Loading Section -->
+            <div id="loadingSection" class="loading-section hidden">
+                <div class="spinner"></div>
+                <p class="loading-text">正在生成识字小报，请稍候...</p>
+                <p class="loading-hint">这可能需要 30-60 秒</p>
+            </div>
+
+            <!-- Result Section -->
+            <div id="resultSection" class="result-section hidden">
+                <div class="section-header">
+                    <h2>🎉 生成成功！</h2>
+                    <button id="closeResult" class="close-btn">&times;</button>
+                </div>
+                <div class="result-image-container">
+                    <img id="resultImage" alt="生成的识字小报" />
+                </div>
+                <div class="result-actions">
+                    <a id="downloadBtn" class="btn btn-success" download="literacy-poster.png">
+                        <span class="btn-icon">💾</span> 下载图片
+                    </a>
+                    <button id="resetBtn" class="btn btn-secondary">
+                        <span class="btn-icon">🔄</span> 重新生成
+                    </button>
+                </div>
+            </div>
+
+            <!-- Error Section -->
+            <div id="errorSection" class="error-section hidden">
+                <div class="section-header">
+                    <h2>❌ 生成失败</h2>
+                    <button id="closeError" class="close-btn">&times;</button>
+                </div>
+                <div class="error-content">
+                    <p id="errorMessage"></p>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Powered by Nano Banana Pro AI &bull; 儿童识字小报生成器</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
