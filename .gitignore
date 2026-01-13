@@ -1,0 +1,32 @@
+# 忽略node_modules
+node_modules/
+
+# 忽略临时文件
+*.tmp
+*.temp
+tmp*
+
+# 忽略大文件和二进制文件
+*.doc
+*.docx
+*.pdf
+*.jpg
+*.jpeg
+*.png
+*.xlsx
+
+# 忽略Python和Node生成的临时文件
+*.pyc
+__pycache__/
+*.pyo
+*.pyd
+
+# 忽略系统文件
+.DS_Store
+Thumbs.db
+
+# 保留CSV文件和代码
+!*.csv
+!*.py
+!*.js
+!*.md
